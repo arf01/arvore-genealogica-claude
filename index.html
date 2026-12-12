@@ -1,10 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>site</title>
+    <title>Árvore da Família</title>
+    <script>
+      // Antes do React carregar, aplica o tema escolhido e guardado no navegador ou, se não houver, o tema
+      // do computador (evita "piscar" o tema errado). A chave é a mesma de CHAVE_TEMA em src/data/armazenamento.ts.
+      ;(function () {
+        var tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        try {
+          var guardado = window.localStorage.getItem('arvore-da-familia-tema')
+          if (guardado === 'light' || guardado === 'dark') tema = guardado
+        } catch (e) {}
+        document.documentElement.dataset.theme = tema
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
